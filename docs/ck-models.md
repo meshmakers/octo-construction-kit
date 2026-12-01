@@ -21,7 +21,7 @@ A Construction Kit is a domain-specific data model package containing:
 **ckModel.yaml** - Package metadata:
 ```yaml
 $schema: https://schemas.meshmakers.cloud/construction-kit-meta.schema.json
-modelId: Basic-2.7.0
+modelId: Basic-2.8.0
 ckLanguage: 2
 dependencies:
   - System-[2.7,3.0)

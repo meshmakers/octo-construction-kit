@@ -18,7 +18,7 @@ The demo package `OctoSdkDemo` stays on ckLanguage 1. Every compiled ckLanguage 
 **Rule for every model that moves to ckLanguage 2:** in ckLanguage 2 an omitted `derivable` means `Model` (only the
 declaring model may derive), in ckLanguage 1 it means `Any`. Raising the language without `derivable: Any` on every
 type and record is therefore a **Major** per element (semver row T6), and every subtype in another model fails with
-message 113 (`CkElementNotDerivable`). Basic declares `derivable: Any` on all its types and records. The four hot bases
+message 113 (`CkElementNotDerivable`). Basic declares `derivable: Any` on all its types and records, except `Basic/CompanyProfile` (`derivable: Model`, singleton). The four hot bases
 (`Basic/NamedEntity`, `Basic/TreeNode`, `Basic/Asset`, and `Industry.Basic/Machine`, ckLanguage 2 since Industry.Basic 2.7.0) stay
 `derivable: Any` on purpose: each has subtypes in other packages (33 cross-package subtypes in 11 packages of this
 repository, counted 2026-11-16, including `Basic/Document` for EnergyCommunity, plus models in other repositories), so

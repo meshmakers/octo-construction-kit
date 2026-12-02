@@ -1,0 +1,18 @@
+$schema: https://schemas.meshmakers.cloud/construction-kit-elements.schema.json
+types:
+- typeId: CompanyProfile
+  derivable: Model
+  derivedFromCkTypeId: ${System}/Configuration
+  description: "The company data of a tenant (legal entity, address, bank account, footer text), kept in one place independent of any feature that uses it, for example reporting. A tenant holds at most one instance by convention: the singleton is addressed by the well-known name 'CompanyProfile'. The values are maintained by the tenant and survive a blueprint re-apply."
+  displayNameRule: "${Contact.CompanyName ?? Contact.LastName}"
+  attributes:
+  - id: ${this}/Contact
+    name: Contact
+    ownership: TenantOwned
+  - id: ${this}/BankAccount
+    name: BankAccount
+    ownership: TenantOwned
+    isOptional: true
+  - id: ${this}/FooterText
+    name: FooterText
+    isOptional: true

@@ -1,0 +1,6 @@
+$schema: https://schemas.meshmakers.cloud/construction-kit-elements.schema.json
+attributes:
+  - id: FooterText
+    valueType: String
+    ownership: TenantOwned
+    description: "Free text printed in the footer of documents, for example reports"

@@ -8,7 +8,7 @@ For a comprehensive guide on Construction Kits, see the [official documentation]
 
 | Package | Model ID | Depends On | Description |
 |---------|----------|------------|-------------|
-| **Basic** | `Basic-2.7.0` | System | Core domain model (Asset, Employee, Document, TreeNode, ...) |
+| **Basic** | `Basic-2.8.0` | System | Core domain model (Asset, Employee, Document, TreeNode, ...) |
 | **Basic.Accounting** | `Basic.Accounting-1.14.0` | Basic | Accounting and billing domain |
 | **Basic.Energy** | `Basic.Energy-2.1.0` | Basic | Base energy domain types (metering points, EDA, energy measurements) |
 | **Industry.Basic** | `Industry.Basic-2.7.0` | Basic | Extended industrial domain model |
@@ -20,7 +20,7 @@ For a comprehensive guide on Construction Kits, see the [official documentation]
 | **Environment** | `Environment-3.7.0` | Basic | Environmental data and monitoring |
 | **EnergyCommunity** | `EnergyCommunity-5.1.0` | Basic, Basic.Energy | Energy community management (community/billing types on top of Basic.Energy; metering data lives in stream-data archives since 4.0.0) |
 
-Every package in this table is a CK language 2 model (`ckLanguage: 2`, `derivable: Any` on every type and record; Basic since 2.6.0 (AB#8868), the others since their AB#8869/AB#8870 releases). The demo package stays on CK language 1.
+Every package in this table is a CK language 2 model (`ckLanguage: 2`, `derivable: Any` on every type and record, except `Basic/CompanyProfile` (`derivable: Model`; one instance per tenant by convention, well-known name `CompanyProfile`); Basic since 2.6.0 (AB#8868), the others since their AB#8869/AB#8870 releases). The demo package stays on CK language 1.
 
 ### Demo Packages
 

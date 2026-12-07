@@ -8,6 +8,7 @@ types:
   attributes:
   - id: ${this}/DocumentNumber
     name: DocumentNumber
+    isOptional: true
     autoIncrementReference: "BillingDocumentDocumentNumber"
   - id: ${this}/DocumentDate
     name: DocumentDate

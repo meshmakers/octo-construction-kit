@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.9.0 - 2026-12-07
+
+_Required bump level: minor._
+
+**Document number on release (AB#2160, Feature AB#6018):** `Document.DocumentNumber` becomes optional (`isOptional: true`). A document whose number range numbers on release (`System/AutoIncrement` with `Release`, engine 3.5.90 and later) exists as a draft without a number and gets its number in the write that moves it into a released state. With a mandatory attribute such a draft could not be stored or read (the generated GraphQL type had `documentNumber: String!`), and an inherited mandatory attribute cannot be relaxed in a derived type. Existing documents keep their numbers; documents of a number range without `Release` are numbered on creation as before. Generated clients see `documentNumber` as nullable. No migration, no dependency change.
+
+### Changed
+
+- Type 'Document': attribute 'DocumentNumber' changed from mandatory to optional _(minor — mandatory attribute made optional)_
+
 ## 2.8.0 - 2026-12-01
 
 _Required bump level: minor._

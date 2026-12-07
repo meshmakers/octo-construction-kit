@@ -1,5 +1,5 @@
 $schema: https://schemas.meshmakers.cloud/construction-kit-meta.schema.json
-modelId: Basic-2.8.0
+modelId: Basic-2.9.0
 ckLanguage: 2
 dependencies:
   - System-[2.7,3.0)

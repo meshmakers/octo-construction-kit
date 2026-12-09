@@ -11,6 +11,7 @@ types:
         name: Content
       - id: ${this}/EdaPayloadContentLength
         name: ContentLength
+        isOptional: true
       - id: ${this}/EdaMessageId
         name: MessageId
     associations:

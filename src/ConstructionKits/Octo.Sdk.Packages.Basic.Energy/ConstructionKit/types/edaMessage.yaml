@@ -3,7 +3,7 @@ types:
   - typeId: EdaMessage
     derivable: Any
     derivedFromCkTypeId: ${System}/Entity
-    description: "Store messages sent and received from EDA."
+    description: "Store messages sent and received from EDA. The content of a message is stored in the associated EdaMessagePayload. RawMessage is deprecated: it is read only as a fallback for messages stored before the payload existed and will be removed in the next major version."
     attributes:
       - id: ${this}/EdaMessageType
         name: MessageType

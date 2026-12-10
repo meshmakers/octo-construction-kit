@@ -1,0 +1,24 @@
+$schema: https://schemas.meshmakers.cloud/construction-kit-elements.schema.json
+types:
+  - typeId: EdaMessagePayload
+    derivable: Any
+    derivedFromCkTypeId: ${System}/Entity
+    description: "Original content of an EDA message, stored outside EdaMessage so that listing and counting messages does not load the content. Lossless: decoding Content by Encoding gives the original XML byte for byte."
+    attributes:
+      - id: ${this}/EdaPayloadEncoding
+        name: Encoding
+      - id: ${this}/EdaPayloadContent
+        name: Content
+      - id: ${this}/EdaPayloadContentLength
+        name: ContentLength
+        isOptional: true
+      - id: ${this}/EdaMessageId
+        name: MessageId
+    associations:
+      - id: ${this}/PayloadToMessage
+        targetCkTypeId: ${this}/EdaMessage
+    indexes:
+      - indexType: "Ascending"
+        fields:
+          - attributePaths:
+              - MessageId

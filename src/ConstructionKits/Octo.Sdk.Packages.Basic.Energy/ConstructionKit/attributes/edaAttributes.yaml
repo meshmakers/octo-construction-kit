@@ -41,3 +41,15 @@ attributes:
 - id: EdaProcessData
   valueType: String
   ownership: SeedOwned
+- id: EdaPayloadEncoding
+  valueType: String
+  ownership: SeedOwned
+  description: "Encoding of the payload content: 'xml' (the original XML as text) or 'gzip-base64' (the original XML bytes, gzip compressed, base64 encoded)."
+- id: EdaPayloadContent
+  valueType: String
+  ownership: SeedOwned
+  description: "Content of the original EDA message in the form named by Encoding."
+- id: EdaPayloadContentLength
+  valueType: Int
+  ownership: SeedOwned
+  description: "Length in bytes of the uncompressed original XML, used to check a decompressed payload."

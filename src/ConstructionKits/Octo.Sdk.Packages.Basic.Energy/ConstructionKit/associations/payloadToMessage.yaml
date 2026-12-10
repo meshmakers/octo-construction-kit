@@ -1,0 +1,8 @@
+$schema: https://schemas.meshmakers.cloud/construction-kit-elements.schema.json
+associationRoles:
+- id: PayloadToMessage
+  description: "Association between the stored content of an EDA message and the message. A message has at most one payload."
+  inboundName: Payload
+  inboundMultiplicity: ZeroOrOne
+  outboundName: Message
+  outboundMultiplicity: One

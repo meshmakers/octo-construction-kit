@@ -1,5 +1,27 @@
 # Changelog
 
+## 2.2.0 - 2026-12-09
+
+_Required bump level: minor._
+
+**EDA message payload (AB#9507, Feature AB#9504):** the original content of an EDA message gets its own type `EdaMessagePayload`, associated to `EdaMessage`, so that listing and counting messages no longer loads the full XML. The payload keeps the original XML lossless: `Encoding` names the form (`xml` for the XML as text, `gzip-base64` for the original XML bytes gzip compressed and base64 encoded), `Content` holds it, `ContentLength` (optional) is the length in bytes of the uncompressed XML and `MessageId` repeats the EDA message id of the message. A message has at most one payload (`PayloadToMessage`: outbound `Message` One, inbound `Payload` ZeroOrOne); `MessageId` is indexed. `ContentLength` is optional by decision: verify-before-store and the CRC32 and length trailer of the gzip data guard the integrity, and no writer has to fill it. The three new attributes declare `ownership: SeedOwned`, like `RawMessage` (`EdaRawMessage`): an `ExportRt` carries them, so a copy of a tenant keeps the content of its messages (RuntimeState is left out of an export). Seeds never ship payloads, so re-applying a seed cannot overwrite them.
+
+Additive only: nothing changes for stored data, no CK migration step is needed, and pipelines that read or write `RawMessage` keep working. **`EdaMessage.RawMessage` is deprecated** (documented in the type description): it stays readable as the fallback for messages stored before their payload existed and will be removed from `EdaMessage` in the next major version, after every tenant is migrated. `EdaProcess.RawMessage` is not affected.
+
+### Added
+
+- Type 'EdaMessagePayload-1' added _(minor — purely additive element)_
+- Attribute 'EdaPayloadEncoding-1' added _(minor — purely additive element)_
+- Attribute 'EdaPayloadContent-1' added _(minor — purely additive element)_
+- Attribute 'EdaPayloadContentLength-1' added _(minor — purely additive element)_
+- Association role 'PayloadToMessage-1' added _(minor — purely additive element)_
+
+### Changed
+
+- Type 'EdaMessage-1': description changed 'Store messages sent and received from EDA.' → 'Store messages sent and received from EDA. The content of a message is stored in the associated EdaMessagePayload. RawMessage is deprecated: it is read only as a fallback for messages stored before the payload existed and will be removed in the next major version.' _(patch — purely documentational change)_
+- Dependency 'Basic': version changed '2.7.0' → '2.9.0' _(none — resolved dependency Basic moved 2.7.0 -> 2.9.0 inside its declared range [2.4,3.0) of a range-retaining model; the closure is compiler-set metadata and the model itself is unchanged, no bump needed (row D8))_
+- Dependency 'System': version changed '2.8.0' → '2.11.0' _(none — resolved dependency System moved 2.8.0 -> 2.11.0 inside its declared range [2.5,3.0) of a range-retaining model; the closure is compiler-set metadata and the model itself is unchanged, no bump needed (row D8))_
+
 ## 2.1.0 - 2026-11-16
 
 _Required bump level: minor._

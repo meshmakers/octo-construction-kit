@@ -25,6 +25,6 @@ Each Construction Kit generates a NuGet package on build:
 
 - **Construction Kit schema**: https://schemas.meshmakers.cloud/construction-kit-meta.schema.json
 - **Elements schema**: https://schemas.meshmakers.cloud/construction-kit-elements.schema.json
-- Compiled CK library: `bin/<configuration>/net10.0/octo-ck-libraries/<project>/out/ck-<model>-<major>.yaml`
+- Compiled CK library: `bin/<configuration>/net11.0/octo-ck-libraries/<project>/out/ck-<model>-<major>.yaml`
 - Documentation is generated alongside the CK libraries (`OctoGenerateCkDocumentation`).
 - The source generator produces the C# classes of the model from the YAML definitions.

@@ -48,6 +48,6 @@ applies_to: azure-pipelines.yml
 **Build Artifacts**:
 
 CK libraries are published from:
-- `src/ConstructionKits/<project>/bin/<configuration>/net10.0/octo-ck-libraries/<project>` for every published CK (the list is `constructionKitLibraryPaths` in `azure-pipelines.yml`)
+- `src/ConstructionKits/<project>/bin/<configuration>/net11.0/octo-ck-libraries/<project>` for every published CK (the list is `constructionKitLibraryPaths` in `azure-pipelines.yml`)
 
 **Version Naming**: `$(MajorVersion).$(MinorVersion).$(date:yyMM).$(DayOfMonth)$(rev:rrr)-$(Build.SourceBranchName)`

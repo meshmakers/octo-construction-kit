@@ -80,7 +80,7 @@ Octo.Sdk.Packages.XXX/
 
 ## Technology Stack
 
-- **.NET 10.0** / C# (latest major)
+- **.NET 11.0** / C# (latest major)
 - **YAML** for model definitions (validated against [JSON schemas](https://schemas.meshmakers.cloud/construction-kit-meta.schema.json))
 - **MSBuild Tasks** compile YAML into C# source code and CK library artifacts
 - **NuGet** for package distribution
@@ -99,7 +99,7 @@ Octo.Sdk.Packages.XXX/
 
 ### Prerequisites
 
-- [.NET 10.0 SDK](https://dotnet.microsoft.com/download)
+- [.NET 11.0 SDK](https://dotnet.microsoft.com/download)
 
 ### Build
 

@@ -7,7 +7,7 @@ applies_to: Octo.ConstructionKit.sln, Directory.Build.props, src/ConstructionKit
 
 ## Technology Stack
 
-- **Language**: C# on `net10.0` (`Directory.Build.props`)
+- **Language**: C# on `net11.0` (`Directory.Build.props`)
 - **Build System**: MSBuild / dotnet CLI
 - **Configuration Format**: YAML for Construction Kit definitions
 - **CI/CD**: Azure Pipelines (`azure-pipelines.yml`)
@@ -64,7 +64,7 @@ Octo.Sdk.Packages.XXX/
 │   ├── enums/                         # Enumeration definitions
 │   └── associations/                  # Relationship definitions
 ├── Octo.Sdk.Packages.XXX.csproj       # Project file
-└── bin/<Configuration>/net10.0/
+└── bin/<Configuration>/net11.0/
     └── octo-ck-libraries/XXX/
         └── out/ck-<model>-<major>.yaml    # Compiled CK library
 ```
